@@ -5,6 +5,7 @@
 **From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data**
 
 [![ICLR 2027 Accepted](https://img.shields.io/badge/ICLR%202027-Accepted-216e57)](#citation)
+![Paper: Coming Soon](https://img.shields.io/badge/Paper-Coming%20Soon-5c6968)
 [![Project Page](https://img.shields.io/badge/Project-Page-335caa)](https://kouziabc.github.io/KnowGapBench/)
 [![Code License MIT](https://img.shields.io/badge/Code%20License-MIT-486581)](LICENSE)
 [![Benchmark License](https://img.shields.io/badge/Benchmark%20License-See%20notice-765622)](benchmarks/LICENSE.md)
@@ -13,7 +14,7 @@
 
 </div>
 
-**Accepted at ICLR 2027.** The paper link and final author list will follow.
+**Accepted at ICLR 2027.**
 
 <div align="center">
   <a href="https://kouziabc.github.io/KnowGapBench/#references"><img width="24%" alt="Indian paradise flycatcher with a blue eye-ring" src="docs/assets/examples/flycatcher-0.webp"> <img width="24%" alt="A different bird with a brown head and dark eye stripe" src="docs/assets/examples/flycatcher-3.webp"> <img width="24%" alt="Green Bank Observatory with a large radio telescope" src="docs/assets/examples/green-bank-0.webp"> <img width="24%" alt="A generic observatory with an enclosed dome" src="docs/assets/examples/green-bank-5.webp"></a>
@@ -270,12 +271,4 @@ The evaluation code is available under the [MIT License](LICENSE). Review the [b
 
 ## Citation
 
-The citation is provisional. The final author list and paper URL will follow.
-
-```bibtex
-@inproceedings{knowgapbench2027,
-  title     = {From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027}
-}
-```
+BibTeX citation will be added upon official paper release (Coming Soon).

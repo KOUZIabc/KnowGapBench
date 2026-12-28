@@ -118,17 +118,16 @@ function animate(node, frames, duration = 300) {
     }
   }
 
-  $$(".copy").forEach(button => {
-    const label = button.innerHTML;
-    let reset;
-    button.addEventListener("click", async () => {
-      const target = button.dataset.copy === "active" ? $("[role=tabpanel]:not([hidden])") : $("#bibtex");
-      const success = await copyText($("pre:not([hidden]) > code", target));
-      const notice = success ? "Copied" : "Select and copy";
-      $("#copy-status").textContent = notice;
-      button.innerHTML = icon(success ? "check" : "copy") + " " + notice;
-      clearTimeout(reset);
-      reset = setTimeout(() => { button.innerHTML = label; }, 2000);
-    });
+  const copyButton = $('[data-copy="active"]');
+  const copyLabel = copyButton.innerHTML;
+  let resetCopy;
+  copyButton.addEventListener("click", async () => {
+    const panel = $("[role=tabpanel]:not([hidden])");
+    const success = await copyText($("pre:not([hidden]) > code", panel));
+    const notice = success ? "Copied" : "Select and copy";
+    $("#copy-status").textContent = notice;
+    copyButton.innerHTML = icon(success ? "check" : "copy") + " " + notice;
+    clearTimeout(resetCopy);
+    resetCopy = setTimeout(() => { copyButton.innerHTML = copyLabel; }, 2000);
   });
 })();
