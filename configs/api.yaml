@@ -1,0 +1,8 @@
+benchmark: knowgapbench
+backend: api
+api_base: https://api.example.org/v1
+api_key_env: OPENAI_API_KEY
+model: Qwen/Qwen3.8-27B
+concurrency: 4
+max_retries: 3
+timeout: 180

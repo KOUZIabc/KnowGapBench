@@ -1,0 +1,6 @@
+Does the evaluated image clearly show the subject required by "$concept_name", and does that subject belong to the broad visual category "$parent_category"?
+
+Judge only subject presence and the coarse category. Do not require fully correct fine-grained identity, and do not judge composition, style, or image quality.
+
+Scores: 0=missing subject or wrong broad category; 1=only weak cues; 2=ambiguous subject or category; 3=mostly clear; 4=clear and correct.
+Output: {"score":0,"confidence":0.0,"status":"scored|not_judgeable","evidence":"30 words or fewer of visible evidence"}

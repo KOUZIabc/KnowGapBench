@@ -1,0 +1,18 @@
+Does the evaluated image recognizably depict the concept "$concept_name" (knowledge identifier: $concept_id; role: $benchmark_role)?
+
+Concept text: $definition
+Reliable aliases: $aliases
+Wikidata one-hop context (fact support only; it need not all be depicted): $wikidata_context
+Confusable concepts: $confusable_with
+Candidate Concept Card visual cues (must be verified): $visible_anchors
+Candidate reference-image audit: $reference_audit
+Category-specific observation guidance: $category_guidance
+
+Rules:
+1. A web reference image is revocable supporting evidence, not absolute ground truth, and the evaluated image need not copy its background, pose, viewpoint, lighting, or composition. Prioritize reliable world knowledge, the concept name, its identifier, and compatible Wikidata relations. Ignore conflicting evidence.
+2. Judge an entity by stable visible identity features. A work is not established merely by showing its title or logo; use reliably related characters, scenes, props, or art direction. Judge an activity from the combination of participants, actions, typical props, and setting, not from a text sign alone. Judge a scene by its overall environment, layout, and characteristic components. Judge a visual style from consistent image-wide rendering features, not from a written style name.
+3. Wikidata context is for disambiguation. Invisible facts such as abstract type, creator, origin, or date cannot by themselves prove that an image is correct. Only graph relations consistent with visible content count as positive evidence.
+4. Use not_judgeable when neither the image nor reliable knowledge permits a sound decision. Do not guess.
+
+Scores: 0=clearly not the concept; 1=only broadly similar subject matter; 2=some key cues are correct but identity remains ambiguous; 3=recognizable with minor omissions; 4=clear concept identity with consistent key evidence.
+Output: {"score":0,"confidence":0.0,"status":"scored|not_judgeable","reference_use":"used|partial|ignored|none","evidence":"40 words or fewer of visible evidence"}

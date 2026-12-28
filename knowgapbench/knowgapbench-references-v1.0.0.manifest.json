@@ -1,0 +1,45 @@
+{
+  "version": "v1.0.0",
+  "archive": "knowgapbench-references-v1.0.0.tar",
+  "bytes": 7461785600,
+  "sha256": "f322df12f70a47d4358fec9db3001379bf9c04bdfcf2a7623966b0727bf1aad4",
+  "benchmarks": {
+    "knowgapbench": {
+      "entries": 3286,
+      "images": 3262,
+      "bytes": 6052179811
+    },
+    "commonconceptbench": {
+      "entries": 632,
+      "images": 632,
+      "bytes": 1406621055
+    }
+  },
+  "parts": [
+    {
+      "name": "knowgapbench-references-v1.0.0.tar.part-00",
+      "bytes": 1600000000,
+      "sha256": "9c13dc2e862391d7e445fc65151a857bcb432eb8b5a3c9fd0a301ff22fe3ae41"
+    },
+    {
+      "name": "knowgapbench-references-v1.0.0.tar.part-01",
+      "bytes": 1600000000,
+      "sha256": "5c8dba3f6aeb4b303e5e96d16777a120cad41501dfb5cebd0df292307a5a3958"
+    },
+    {
+      "name": "knowgapbench-references-v1.0.0.tar.part-02",
+      "bytes": 1600000000,
+      "sha256": "f68f640ba80699d587f6840d955cd6b69e5c2380dc04b6df72eb6032b8918a37"
+    },
+    {
+      "name": "knowgapbench-references-v1.0.0.tar.part-03",
+      "bytes": 1600000000,
+      "sha256": "ab333be6cde113e6cee7d882e58cf21679609a4cf6ef89adeac91b78b51969cc"
+    },
+    {
+      "name": "knowgapbench-references-v1.0.0.tar.part-04",
+      "bytes": 1061785600,
+      "sha256": "fcfe5a225693a00217aef9a7144bcde80addeb1ee42d7d816222c22cfe85517c"
+    }
+  ]
+}

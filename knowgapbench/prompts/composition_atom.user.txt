@@ -1,0 +1,8 @@
+Judge this single visible requirement:
+$question
+
+$criterion
+
+Match distinct object instances using visible category and independent cues, never the attribute or relation being tested. Fine-grained identity mismatch alone is not a failure.
+Give 4 when the requirement holds; give 0 when a participant is missing, its visible category is wrong, or the requirement fails. Use not_judgeable only when visibility prevents a decision or plausible instance assignments yield different outcomes.
+Output: {"score":0,"confidence":0.0,"status":"scored|not_judgeable","evidence":"30 words or fewer of visible evidence"}

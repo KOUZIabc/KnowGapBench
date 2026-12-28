@@ -1,0 +1,6 @@
+Judge only whether the evaluated image satisfies this scene, medium, lighting, or visual-style requirement:
+$style_requirement
+
+Do not judge the target's knowledge identity, object relations, or general image quality.
+Scores: 0=clear conflict or absent; 1=weakly related; 2=partially satisfied; 3=mostly satisfied; 4=clearly satisfied.
+Output: {"score":0,"confidence":0.0,"status":"scored|not_judgeable","evidence":"30 words or fewer of visible evidence"}

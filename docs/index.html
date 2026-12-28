@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnowGapBench &amp; CommonConceptBench · ICLR 2027</title>
+  <meta name="description" content="From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data (ICLR 2027)">
+  <meta name="theme-color" content="#faf9f4">
+  <meta property="og:title" content="KnowGapBench · ICLR 2027">
+  <meta property="og:description" content="World knowledge in text-to-image generation, from broad categories to the visual details that distinguish individual concepts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kouziabc.github.io/KnowGapBench/">
+  <meta property="og:image" content="https://kouziabc.github.io/KnowGapBench/assets/examples/flycatcher-large.webp">
+  <meta property="og:image:alt" content="An Indian paradise flycatcher with a bright blue eye-ring and long white tail streamers.">
+  <link rel="canonical" href="https://kouziabc.github.io/KnowGapBench/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/results.css">
+  <script defer src="data/models.js"></script>
+  <script defer src="data/examples.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/results.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip">Skip to content</a>
+  <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6.8-6.8L20 12l-6.8 6.8"/></symbol>
+  <symbol id="i-corner" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H6a1.5 1.5 0 0 0-1.5 1.5v17A1.5 1.5 0 0 0 6 22h12a1.5 1.5 0 0 0 1.5-1.5V7.6L14 2Zm0 0v6h5M8.5 12h7M8.5 16h5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.23.7-3.9-1.38-3.9-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.04-.73.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.71 1.26 3.38 .96 .1-.75.4-1.26.74-1.55-2.58-.3-5.28-1.28-5.28-5.73 0-1.27.45-2.3 1.19-3.13-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.2 1.2a11.1 11.1 0 0 1 5.8 0c2.21-1.51 3.19-1.2 3.19-1.2.63 1.6.23 2.78.11 3.07a4.49 4.49 0 0 1 1.2 3.13c0 4.46-2.72 5.43-5.3 5.72 .42 .36 .79 1.07.79 2.15v3.2c0 .32 .2 .67 .8 .56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 18 4.5-4.5 3 3L16 11l5 5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 14.5V10M14 14.5V4M19 14.5V7" stroke-width="2.1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+  <symbol id="i-laurel" viewBox="0 0 24 24"><path d="M12 18c-8-1-9.4-8-6-13M12 18c8-1 9.4-8 6-13M9 21l3-3 3 3M5 11l2-3M4 10 2 8M7 16l1-4M6 15l-4-1M19 11l-2-3M20 10l2-2M17 16l-1-4M18 15l4-1"/><path stroke="none" fill="currentColor" d="m12 3 1.4 3 3.3.4-2.5 2.4.6 3.3L12 10.5l-2.8 1.6.6-3.3-2.5-2.4 3.3-.4Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6.4" ry="13"/><path d="M3 16h26M6 8.5q10 5 20 0M6 23.5q10-5 20 0"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 32 32"><path d="m16 3 13 7-13 7-13-7ZM3 16l13 7 13-7M3 22l13 7 13-7"/></symbol>
+  <symbol id="i-controls" viewBox="0 0 32 32"><rect x="3" y="6" width="19" height="20" rx="9.5"/><rect x="10" y="6" width="19" height="20" rx="9.5"/><path d="m12 10 6 11m-6-5 4 8m-1-16 6 12m-3-12 4 8"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 32 32"><path d="m16 2 12 7v14l-12 7-12-7V9Zm0 14v14M4 9l12 7 12-7M10 5.5l12 7v14M10 26.5v-14l12-7M4 16l12 7 12-7"/></symbol>
+</svg>
+  <header class="mast">
+    <div class="wrap nav">
+      <a href="#overview" class="wordmark"><img width="34" height="34" src="assets/mark.svg" alt="">KnowGapBench</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#leaderboard">Results</a>
+        <a href="#quickstart">Quickstart</a>
+      </nav>
+      <a class="github" aria-label="GitHub Repository" href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+      <button class="circle menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="overview" aria-labelledby="title">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <div class="accept"><svg class="icon" aria-hidden="true"><use href="#i-laurel"></use></svg> Accepted at ICLR 2027</div>
+          <h1 id="title">Know<em>Gap</em>Bench</h1>
+          <p class="paper-title">From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data</p>
+          <p class="byline">KnowGapBench Team</p>
+          <p class="intro">A model can draw a bird. Can it capture the blue eye-ring of an Indian paradise flycatcher? KnowGapBench tests underrepresented concepts. <a href="#control">CommonConceptBench</a> tests familiar ones.</p>
+          <div class="hero-links">
+            <a class="button primary" href="#showcase"><svg class="icon" aria-hidden="true"><use href="#i-gallery"></use></svg> Dynamic Showcase</a>
+            <a class="button outline" href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Visual Score Explorer</a>
+          </div>
+          <div class="resources">
+            <button disabled aria-label="Paper (Coming Soon)"><svg class="icon" aria-hidden="true"><use href="#i-paper"></use></svg> Paper <span>Coming Soon</span></button>
+            <a href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub Repository</a>
+            <a href="#quickstart"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> Quickstart &amp; BibTeX</a>
+          </div>
+        </div>
+        <div class="folio" role="group" aria-label="Featured generations">
+          <div class="print-stack">
+            <div class="print back" aria-hidden="true"></div>
+            <div class="print middle" aria-hidden="true"></div>
+            <div class="print front">
+              <button id="feature" aria-haspopup="dialog" aria-label="Compare generations of the Indian paradise flycatcher">
+                <img width="940" height="940" src="assets/examples/flycatcher-large.webp" alt="A white Indian paradise flycatcher with dark crest and long tail streamers on a branch." fetchpriority="high">
+                <svg class="detail" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                  <defs><clipPath id="lens"><circle r="60" cx="318" cy="242"/></clipPath></defs>
+                  <path id="connector" d="M269 86 309 182" stroke="white" stroke-dasharray="3 3" stroke-width="1.4"/>
+                  <circle id="point" cx="264" cy="70" r="16" stroke="white" stroke-width="1.4"/>
+                  <g clip-path="url(#lens)">
+                    <image href="assets/examples/flycatcher-large.webp" x="-474" y="32" width="1200" height="1200"/>
+                  </g>
+                  <circle r="60" cx="318" cy="242" stroke="white" stroke-width="2.5"/>
+                </svg>
+                <span class="cue">Blue eye-ring</span>
+                <span class="zoom-corner"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span>
+              </button>
+              <div class="print-text" aria-live="polite">
+                <div><strong id="feature-name">Indian paradise flycatcher</strong>
+                  <span id="feature-note">Structured Composition &nbsp;·&nbsp; GPT-Image-2</span></div>
+                <div class="paging">
+                  <button class="circle" id="previous-feature" aria-label="Previous featured concept"><svg class="icon flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+                  <button class="circle" id="next-feature" aria-label="Next featured concept"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap stats" aria-label="Benchmark at a glance">
+        <a href="#motivation"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><div><strong>3,286</strong> Underrepresented concepts</div></a>
+        <a href="#evaluation"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><div><strong>3,698</strong> English prompts across four tasks</div></a>
+        <a href="#control"><svg class="icon" aria-hidden="true"><use href="#i-controls"></use></svg><div><strong>1,000</strong> Prompts for familiar concepts</div></a>
+        <a href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg><div><strong>13</strong> Models evaluated in the paper</div></a>
+      </div>
+    </section>
+
+    <section class="section" id="showcase" aria-labelledby="show-title">
+      <div class="wrap">
+        <p class="eyebrow">01 &nbsp; / &nbsp; Dynamic showcase</p>
+        <div class="section-heading">
+          <div>
+            <h2 id="show-title">One prompt, <em>different answers.</em></h2>
+            <p class="deck">Explore 20 prompts. Open a pair to compare the original prompt, audited references and scores for each model.</p>
+          </div>
+          <div class="paging">
+            <button class="circle" id="previous-card" aria-label="Previous comparison"><svg class="icon flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <button class="circle" id="pause" aria-label="Pause scrolling" title="Pause scrolling"><svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg></button>
+            <button class="circle" id="next-card" aria-label="Next comparison"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          </div>
+        </div>
+        <div class="filters prompt-filters" role="group" aria-label="Filter examples by task">
+          <button data-task="all" aria-pressed="true">All 20 prompts</button>
+          <button data-task="Concept Realization" aria-pressed="false">Concept Realization</button>
+          <button data-task="Contextual Integration" aria-pressed="false">Contextual Integration</button>
+          <button data-task="Structured Composition" aria-pressed="false">Structured Composition</button>
+          <button data-task="Joint Concept Composition" aria-pressed="false">Joint Concept Composition</button>
+        </div>
+      </div>
+      <div class="viewport" role="region" aria-label="Generations by prompt" aria-roledescription="carousel">
+        <div id="stream"></div>
+      </div>
+      <div class="wrap legend"><span>Numbers show <b>Knowledge</b> out of 100. A check requires at least 75 and full credit on applicable Atomic checks.</span><span id="case-count" aria-live="polite">20 prompts · 76 generations</span></div>
+      <noscript>Enable JavaScript for the comparison gallery and interactive scores.</noscript>
+    </section>
+
+    <section class="section tinted" id="motivation" aria-labelledby="why-title">
+      <div class="wrap">
+        <p class="eyebrow">02 &nbsp; / &nbsp; Motivation</p>
+        <div class="split-copy">
+          <h2 id="why-title">Does it depict <em>the right concept?</em></h2>
+          <p>An audit of 370 million image–text records found no examples for 60.8% of KnowGapBench concepts. A model can draw an observatory yet miss the large, exposed radio telescope that makes Green Bank recognizable.</p>
+        </div>
+        <figure id="figure-one">
+          <div class="plates">
+            <div class="plate">
+              <h3>Entity</h3>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Cymbidium lowianum by Gemini 3.1 Flash. Identity match.">
+                <span class="plate-photo"><img src="assets/figures/orchid.jpg" loading="lazy" alt="Cymbidium lowianum generated by Gemini 3.1 Flash">
+                  <span class="verdict hit" role="img" aria-label="Identity match"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                </span>
+                <span><b>Cymbidium lowianum</b><small>Gemini 3.1 Flash</small></span>
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Green Bank Observatory by HunyuanImage-3.0. Identity miss.">
+                <span class="plate-photo"><img src="assets/examples/green-bank-5.webp" loading="lazy" alt="Green Bank Observatory generated by HunyuanImage-3.0">
+                  <span class="verdict miss" role="img" aria-label="Identity miss"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></span>
+                </span>
+                <span><b>Green Bank Observatory</b><small>HunyuanImage-3.0</small></span>
+              </button>
+            </div>
+            <div class="plate">
+              <h3>Work</h3>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Star Wars: Episode III by GPT-Image-2. Identity match.">
+                <span class="plate-photo"><img src="assets/figures/episode-three.jpg" loading="lazy" alt="Star Wars: Episode III generated by GPT-Image-2">
+                  <span class="verdict hit" role="img" aria-label="Identity match"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                </span>
+                <span><b>Star Wars: Episode III</b><small>GPT-Image-2</small></span>
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Resident Evil by FLUX.2 Pro. Identity miss.">
+                <span class="plate-photo"><img src="assets/figures/resident-evil.jpg" loading="lazy" alt="Resident Evil generated by FLUX.2 Pro">
+                  <span class="verdict miss" role="img" aria-label="Identity miss"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></span>
+                </span>
+                <span><b>Resident Evil</b><small>FLUX.2 Pro</small></span>
+              </button>
+            </div>
+            <div class="plate">
+              <h3>Style</h3>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Collage by FLUX.2 Pro. Identity match.">
+                <span class="plate-photo"><img src="assets/figures/collage.jpg" loading="lazy" alt="Collage generated by FLUX.2 Pro">
+                  <span class="verdict hit" role="img" aria-label="Identity match"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                </span>
+                <span><b>Collage</b><small>FLUX.2 Pro</small></span>
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Retrofuturism by Z-Image. Identity match.">
+                <span class="plate-photo"><img src="assets/figures/retrofuturism.jpg" loading="lazy" alt="Retrofuturism generated by Z-Image">
+                  <span class="verdict hit" role="img" aria-label="Identity match"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                </span>
+                <span><b>Retrofuturism</b><small>Z-Image</small></span>
+              </button>
+            </div>
+            <div class="plate">
+              <h3>Scene</h3>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Sun dog by GPT-Image-2. Identity match.">
+                <span class="plate-photo"><img src="assets/figures/sun-dog.jpg" loading="lazy" alt="Sun dog generated by GPT-Image-2">
+                  <span class="verdict hit" role="img" aria-label="Identity match"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                </span>
+                <span><b>Sun dog</b><small>GPT-Image-2</small></span>
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-label="Enlarge Marine Drive, Mumbai by Seedream 5.0. Identity miss.">
+                <span class="plate-photo"><img src="assets/figures/marine-drive.jpg" loading="lazy" alt="Marine Drive, Mumbai generated by Seedream 5.0">
+                  <span class="verdict miss" role="img" aria-label="Identity miss"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></span>
+                </span>
+                <span><b>Marine Drive, Mumbai</b><small>Seedream 5.0</small></span>
+              </button>
+            </div>
+          </div>
+          <figcaption><span><b>Figure 1</b> &nbsp; Selected examples from the paper. Open an image to inspect the details.</span>
+            <span class="plate-key"><span>Identity match</span><span>Identity miss</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="wrap">
+        <p class="eyebrow">03 &nbsp; / &nbsp; Reference-grounded evaluation</p>
+        <h2 id="evaluation-title">Which details <em>give it away?</em></h2>
+        <p class="deck">Compare a reference with two generations of the same prompt. The viewpoint can change. Which visual cues still identify the target?</p>
+        <ol class="workflow">
+          <li><b>01</b><div><h3>Generate from text</h3><p>The model receives the prompt alone. All reference images stay hidden during generation.</p></div></li>
+          <li><b>02</b><div><h3>Check identity</h3><p>The Knowledge judge checks distinctive details against the audited reference, its visual evidence and facts from the concept card.</p></div></li>
+          <li><b>03</b><div><h3>Check the scene</h3><p>Parent checks the broad category. Atomic checks the requested composition. Both use the generation as their only visual input.</p></div></li>
+        </ol>
+        <div class="reference-lab" id="references">
+          <div class="filters" role="group" aria-label="Select a reference comparison">
+            <button data-example="green-bank" aria-pressed="true">Green Bank</button>
+            <button data-example="flycatcher" aria-pressed="false">Flycatcher</button>
+            <button data-example="athens" aria-pressed="false">School of Athens</button>
+            <button data-example="yosemite" aria-pressed="false">Yosemite</button>
+          </div>
+          <div class="walkthrough" aria-live="polite">
+            <div class="input-prompt"><div><span class="tag"></span><span class="prompt-label">Input prompt</span></div><p></p></div>
+            <div id="triptych"></div>
+          </div>
+          <button class="button outline" id="all-outputs" aria-haspopup="dialog">Compare model scores <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></button>
+        </div>
+
+        <p class="eyebrow">Task design &amp; scoring</p>
+        <h2>Four tasks, <em>two questions.</em></h2>
+        <p class="deck">A vision-language model, Qwen3.8-27B, scores concept identity and prompt composition separately.</p>
+        <div class="tasks">
+          <article><div>973 prompts</div><h3>Concept Realization</h3><p>Draw one target with minimal extra constraints.</p></article>
+          <article><div>976 prompts</div><h3>Contextual Integration</h3><p>Keep the target recognizable alongside another object.</p></article>
+          <article><div>1,149 prompts</div><h3>Structured Composition</h3><p>Combine objects, bind an attribute or express a directed relation.</p></article>
+          <article><div>600 prompts</div><h3>Joint Concept Composition</h3><p>Depict two named targets together under a compositional constraint.</p></article>
+        </div>
+        <figure class="gating">
+          <div class="gate-head">
+            <h3>How prerequisites affect a score</h3>
+            <p>The prompt asks for a particular bird in front of another object. Change the view to see which scores depend on the bird being visible.</p>
+            <div class="filters" role="group" aria-label="Change the example generation">
+              <button data-gate="correct" aria-pressed="false">Right species</button>
+              <button data-gate="different" aria-pressed="false">Different bird</button>
+              <button data-gate="unclear" aria-pressed="true">Partial view</button>
+            </div>
+          </div>
+          <div class="gate-flow" aria-live="polite">
+            <div class="identity"><div><span>Bird presence</span><b></b></div><span class="gate-and">and</span><div><span>Species match</span><b></b></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><div><span>Knowledge</span><b></b></div></div>
+            <div class="relation"><div><span>Both present</span><b></b></div><span class="gate-and">and</span><div><span>Correct order</span><b></b></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><div><span>Relation</span><b></b></div></div>
+          </div>
+          <figcaption><span><b>Figure 3b</b> &nbsp; Interactive illustration of dependency gating. Each row takes the lower score on a 0–100 scale.</span></figcaption>
+        </figure>
+        <div class="channels">
+          <article><h3><span></span>Knowledge</h3>
+            <p>Does the image depict the named concept? The judge uses audited references and Wikidata context to rate identity from 0 to 4. For entities, the Parent score caps the identity score.</p></article>
+          <article><h3><span></span>Atomic</h3>
+            <p>Are the requested objects, attributes and relations present? A relation needs both participants. It can still earn credit if the exact species is wrong.</p></article>
+        </div>
+        <details class="protocol">
+          <summary>How gating and aggregation work <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></summary>
+          <div><p>Divide each identity rating by four and score binary composition checks as zero or one. Each gated score is the minimum of its raw score and its prerequisite scores. Auxiliary objects have their own presence checks.</p>
+          <p>Joint Concept Composition requires both identity scores and averages them. Average applicable Atomic checks separately. For each concept or pair, average the available prompt scores. Weight these units equally and scale to 100. Missing scores are excluded and zeros count.</p>
+          <p>Reference images provide supporting evidence. The judge can disregard misleading cues, and a generation may change the lighting, pose and viewpoint. The <a href="https://github.com/KOUZIabc/KnowGapBench#data-schema">reference index</a> records the source and audit for each image.</p>
+          <p>Overall Knowledge pools records across tasks before aggregation. The tasks cover different target sets, so changes across tasks also reflect which concepts were tested.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section tinted" id="leaderboard" aria-labelledby="ranking-title">
+      <div class="wrap">
+        <p class="eyebrow">04 &nbsp; / &nbsp; Benchmark results</p>
+        <h2 id="ranking-title">Visual score <em>explorer.</em></h2>
+        <p class="deck">Compare nine of the 13 models evaluated in the paper. GPT-Image-2 leads all four tasks on Knowledge. Gemini 3.1 Flash leads on visual preference.</p>
+        <div class="tools">
+          <div class="filters model-filters" role="group" aria-label="Filter models by access">
+            <button data-type="all" aria-pressed="true">All 9 models</button>
+            <button data-type="hosted" aria-pressed="false"><i></i>Hosted (5)</button>
+            <button data-type="open" aria-pressed="false"><i></i>Open-weight (4)</button>
+          </div>
+          <label class="select-wrap"><span class="sr">Rank by</span>
+            <select id="metric">
+              <option value="overall">Overall Knowledge</option>
+              <option value="Concept Realization">Concept Realization</option>
+              <option value="Contextual Integration">Contextual Integration</option>
+              <option value="Structured Composition">Structured Composition</option>
+              <option value="Joint Concept Composition">Joint Concept Composition</option>
+              <option value="atomic">Atomic Composition</option>
+              <option value="style">Style</option>
+              <option value="hps">HPSv3</option>
+            </select><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg>
+          </label>
+        </div>
+        <div class="rank-note"><span id="metric-note"></span><span>Higher is better <svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></span></div>
+        <p class="sr" role="status" id="rank-status"></p>
+        <ol id="ranking" aria-label="Model ranking"></ol>
+        <p class="subtle">Open a model for task scores and composition details. The small bars show Knowledge for Concept Realization, Contextual Integration, Structured Composition and Joint Concept Composition, in that order. Equal displayed scores share a rank.</p>
+        <div class="analysis-title" id="breakdown">
+          <div><h3>Where does identity break down?</h3><p>Compare broad category recognition with exact identity on the same prompts, then explore all ten concept families.</p></div>
+          <label class="select-wrap"><span class="sr">Inspect model</span><select id="profile"></select><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></label>
+        </div>
+        <div class="charts" aria-live="polite">
+          <article class="chart-box">
+            <p class="eyebrow">Concept Realization · Entities</p>
+            <h3>Category vs. identity</h3>
+            <div id="gap-chart"></div>
+            <p id="gap-caption"></p>
+          </article>
+          <article class="chart-box">
+            <p class="eyebrow">Individual concepts</p>
+            <h3>Knowledge by semantic family</h3>
+            <div id="family-chart"></div>
+            <p id="family-caption"></p>
+          </article>
+        </div>
+        <div class="control" id="control">
+          <div>
+            <p class="eyebrow">CommonConceptBench</p>
+            <h3>A control for familiar concepts.</h3>
+            <p>CommonConceptBench tests 632 familiar concepts with 1,000 prompts. Compare its coverage with KnowGapBench across the three shared tasks.</p>
+            <p class="subtle">For prompts with multiple targets, the lowest available identity score counts. Only KnowGapBench includes Joint Concept Composition, which averages both identity scores.</p>
+          </div>
+          <div class="control-data">
+            <div class="filters" role="group" aria-label="Compare prompt and concept counts">
+              <button data-control="overall" aria-pressed="true">Prompts</button>
+              <button data-control="concepts" aria-pressed="false">Concepts</button>
+              <button data-control="Concept Realization" aria-pressed="false">Concept Realization</button>
+              <button data-control="Contextual Integration" aria-pressed="false">Contextual Integration</button>
+              <button data-control="Structured Composition" aria-pressed="false">Structured Composition</button>
+            </div>
+            <div id="control-chart" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart" aria-labelledby="start-title">
+      <div class="wrap">
+        <p class="eyebrow">05 &nbsp; / &nbsp; Resources</p>
+        <h2 id="start-title">Quickstart <em>&amp; BibTeX.</em></h2>
+        <div id="code" class="code-intro">
+          <p>From the repository root, use Python 3.10+ and choose a backend. Generate images from the first two English prompts alone. Save each as <code>&lt;prompt_id&gt;.png</code> in <code>images/knowgapbench/</code>.</p>
+          <a class="button outline" href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub Repository <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+        </div>
+        <div class="download-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+          <div><b>Both reference libraries in one command</b>
+          <p><code>python scripts/download_references.py</code> downloads five resumable parts from <a href="https://github.com/KOUZIabc/KnowGapBench/releases/tag/v1.0.0">GitHub Releases</a> and checks all 3,894 images by SHA-256. Allow 16 GB of free space during installation.</p></div>
+        </div>
+        <div class="terminal">
+          <div class="code-tools">
+            <div role="tablist" aria-label="Evaluation backend">
+              <button role="tab" id="api-tab" aria-controls="api" aria-selected="true">API Evaluation</button>
+              <button role="tab" id="local-tab" aria-controls="local" aria-selected="false" tabindex="-1">Local GPU <span>· vLLM / Transformers</span></button>
+            </div>
+            <button class="copy" data-copy="active"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Copy</button>
+          </div>
+          <pre id="api" role="tabpanel" tabindex="0" aria-labelledby="api-tab"><code><span class="comment"># Install and fetch verified reference images</span>
+python -m pip install -e .
+python scripts/download_references.py
+
+<span class="comment"># Evaluate the two generated images</span>
+knowgapbench evaluate --backend api --benchmark knowgapbench \
+  --api-base "$VLM_API_BASE" --api-key-env OPENAI_API_KEY \
+  --model Qwen/Qwen3.8-27B --concurrency 4 --max-retries 3 --timeout 180 \
+  --images images/knowgapbench --references references/knowgapbench \
+  --output outputs/knowgapbench/judgments.jsonl --limit 2
+
+<span class="comment"># Aggregate the recorded judgments</span>
+knowgapbench score --benchmark knowgapbench \
+  --input outputs/knowgapbench/judgments.jsonl \
+  --output outputs/knowgapbench/summary.json \
+  --samples-output outputs/knowgapbench/samples.jsonl</code></pre>
+          <div id="local" role="tabpanel" aria-labelledby="local-tab" hidden>
+            <div class="engines" role="group" aria-label="Local inference runtime">
+              <button data-engine="vllm" aria-pressed="true">vLLM</button>
+              <button data-engine="transformers" aria-pressed="false">Transformers</button>
+            </div>
+            <pre id="vllm" tabindex="0"><code><span class="comment"># Install and fetch verified reference images</span>
+python -m pip install -e '.[vllm]'
+python scripts/download_references.py
+
+<span class="comment"># Evaluate the two generated images</span>
+knowgapbench evaluate --backend local --local-engine vllm \
+  --model-path models/Qwen3.8-27B --tensor-parallel-size 2 --limit 2
+
+<span class="comment"># Aggregate the recorded judgments</span>
+knowgapbench score --benchmark knowgapbench \
+  --input outputs/knowgapbench/judgments.jsonl \
+  --output outputs/knowgapbench/summary.json \
+  --samples-output outputs/knowgapbench/samples.jsonl</code></pre>
+            <pre id="transformers" tabindex="0" hidden><code><span class="comment"># Install and fetch verified reference images</span>
+python -m pip install -e '.[transformers]'
+python scripts/download_references.py
+
+<span class="comment"># Evaluate the two generated images</span>
+knowgapbench evaluate --backend local --local-engine transformers \
+  --model-path models/Qwen3.8-27B --tensor-parallel-size 1 --limit 2
+
+<span class="comment"># Aggregate the recorded judgments</span>
+knowgapbench score --benchmark knowgapbench \
+  --input outputs/knowgapbench/judgments.jsonl \
+  --output outputs/knowgapbench/summary.json \
+  --samples-output outputs/knowgapbench/samples.jsonl</code></pre>
+          </div>
+        </div>
+        <p class="subtle" id="setup-note">For the API, set <code>VLM_API_BASE</code> to a compatible endpoint ending in <code>/v1</code> and supply <code>OPENAI_API_KEY</code>. The service receives generated images and verified references for identity checks.</p>
+        <p class="subtle" id="local-note" hidden>Place a compatible checkpoint in <code>models/Qwen3.8-27B</code>. Adjust the parallel size to your GPUs. Use a fresh output file when changing judges or image sets.</p>
+        <p class="subtle">For a full run, generate all images and remove <code>--limit 2</code>. The <a href="https://github.com/KOUZIabc/KnowGapBench#quickstart">repository guide</a> covers offline checks, the <code>--from-source-urls</code> fallback and CommonConceptBench.</p>
+        <article class="citation" id="citation">
+          <div class="code-tools"><h3>Cite the paper</h3><button class="copy" data-copy="bibtex"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Copy BibTeX</button></div>
+          <pre id="bibtex" tabindex="0"><code>@inproceedings{knowgapbench2027,
+  title     = {From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</code></pre>
+          <p class="subtle">The citation is provisional. The final author list and paper URL will follow.</p>
+        </article>
+        <div role="status" class="sr" id="copy-status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <a class="wordmark" href="#overview"><img src="assets/mark.svg" width="30" height="30" alt="">KnowGapBench</a>
+    <span>KnowGapBench Team · ICLR 2027 &nbsp; · &nbsp; <a href="https://github.com/KOUZIabc/KnowGapBench/blob/main/benchmarks/LICENSE.md">Data notice</a></span>
+    <a href="#overview">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></a>
+  </div></footer>
+
+  <dialog id="comparison" aria-labelledby="comparison-title">
+    <div class="dialog-bar">
+      <span id="case-index"></span>
+      <div class="paging">
+        <button class="circle" id="previous-case" aria-label="Previous prompt"><svg class="icon flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        <button class="circle" id="next-case" aria-label="Next prompt"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        <button class="circle" aria-label="Close comparison" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+    </div>
+    <div class="case-body">
+      <h2 id="comparison-title"></h2>
+      <p id="prompt"></p>
+      <div class="anchors"></div>
+      <div id="outputs"></div>
+      <p class="subtle" id="score-key"></p>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-bar">
+      <strong id="viewer-title"></strong>
+      <div class="paging">
+        <button class="circle" id="zoom" aria-label="Toggle full size" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></button>
+        <button class="circle" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+    </div>
+    <div class="picture" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Evaluate only the general visual quality of the image itself, including severe artifacts, broken structures, unreadable gibberish, abnormal cropping, and overall usability. Do not judge whether it follows the prompt or depicts a particular knowledge concept.
+
+Scores: 0=unusable; 1=severe defects; 2=clearly defective but recognizable; 3=good quality with minor flaws; 4=clear, complete, and free of obvious defects.
+Output: {"score":0,"confidence":0.0,"status":"scored|not_judgeable","evidence":"30 words or fewer of visible evidence"}

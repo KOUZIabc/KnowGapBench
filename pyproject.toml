@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knowgapbench"
+version = "1.0.0"
+description = "Reference-grounded evaluation of concept identity and composition in text-to-image generation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["Pillow>=9", "PyYAML>=5.4", "requests>=2.31"]
+
+[project.urls]
+Homepage = "https://kouziabc.github.io/KnowGapBench/"
+Repository = "https://github.com/KOUZIabc/KnowGapBench"
+Issues = "https://github.com/KOUZIabc/KnowGapBench/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7.4"]
+transformers = ["torch>=2.5", "transformers>=4.57", "accelerate>=1.0", "qwen-vl-utils>=0.0.14"]
+vllm = ["vllm>=0.11", "transformers>=4.57", "qwen-vl-utils>=0.0.14"]
+
+[project.scripts]
+knowgapbench = "knowgapbench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["knowgapbench"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"benchmarks" = "knowgapbench/benchmarks"
+
+[tool.hatch.build.targets.sdist]
+include = ["/benchmarks", "/configs", "/knowgapbench", "/scripts", "/tests", "/LICENSE", "/README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = ["error"]

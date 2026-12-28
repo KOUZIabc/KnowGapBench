@@ -1,0 +1,7 @@
+Judge only whether this single visible atomic requirement holds in the evaluated image:
+$question
+
+Criterion: $criterion
+
+Give 4 when it holds and 0 when it does not. Use not_judgeable only when occlusion or the image genuinely prevents a decision. Do not consider any other atomic requirement, image quality, style, or unspecified content.
+Output: {"score":0,"confidence":0.0,"status":"scored|not_judgeable","evidence":"30 words or fewer of visible evidence"}

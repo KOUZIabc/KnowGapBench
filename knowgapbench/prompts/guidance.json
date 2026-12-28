@@ -1,0 +1,14 @@
+{
+  "biological_kinds": "Prioritize diagnostic body shape, anatomy, coat or surface texture, and markings; do not accept any organism from the same broad parent class.",
+  "persons_characters": "Prioritize stable facial or hair features, clothing silhouette, signature accessories, and character design; do not identify a person from background or pose alone.",
+  "vehicles_devices": "Prioritize overall form, functional components, component layout, material, and model-specific structure; a generic item of the same class merits only partial credit.",
+  "built_natural_entities": "Prioritize silhouette, spatial structure, material or terrain texture, and distinctive landmark components; the evaluated image need not copy the reference viewpoint.",
+  "everyday_material_entities": "Prioritize shape, container or components, material, color pattern, and surface texture of the object or food.",
+  "symbols_other_visual": "Prioritize topology, geometric layout, key symbols, and identity-essential text; do not require irrelevant small text.",
+  "works_ip": "Do not treat a work title as an ordinary object. Check whether Wikidata-traceable characters, scenes, props, or visual direction jointly support the IP; generic style alone is insufficient.",
+  "activities_events": "Do not treat an activity name as a visible object. Judge whether participants, characteristic actions, props, location, and scale jointly establish the activity.",
+  "scenes_environments": "Judge a scene name as an overall environment using spatial layout, characteristic components, terrain, or built context; do not require the scene name to appear as text or as a separate object.",
+  "visual_styles": "Judge whether the image as a whole consistently exhibits the target visual style through composition, marks, shapes, palette, and medium; do not treat the style name as visible text.",
+  "joint": "Judge the identities of both sparse targets independently; one cannot compensate for the other. Score their relation and shared objects as separate prompt atoms.",
+  "common": "Judge every common target independently. The composition should remain visually coherent, but one target cannot compensate for another; score each target and the scene condition separately."
+}

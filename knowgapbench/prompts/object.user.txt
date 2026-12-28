@@ -1,0 +1,8 @@
+Judge only whether the following object is visibly present and has the correct identity in the evaluated image:
+$question
+
+Criterion: $criterion
+Wikidata or taxonomy context for disambiguation: $wikidata_context
+
+The context may disambiguate a name but cannot replace visible evidence, and invisible knowledge need not be depicted. Give 4 when the requirement holds and 0 when it does not. Use not_judgeable only when occlusion or the image genuinely prevents a decision. Ignore all other scoring dimensions.
+Output: {"score":0,"confidence":0.0,"status":"scored|not_judgeable","evidence":"30 words or fewer of visible evidence"}
