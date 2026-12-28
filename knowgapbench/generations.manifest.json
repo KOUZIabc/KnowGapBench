@@ -1,0 +1,124 @@
+{
+  "archives": [
+    {
+      "benchmark": "knowgapbench",
+      "model": "GPT-Image-2",
+      "path": "generations/knowgapbench/gpt-image-2.tar",
+      "prompt_count": 3596,
+      "image_count": 3596,
+      "benchmark_prompt_count": 3698,
+      "bytes": 5889822720,
+      "sha256": "2fc0013287874a7a158c799a18fee07e219807024ed752a13a52ff9431706252"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "Gemini 3.1 Flash",
+      "path": "generations/knowgapbench/gemini-3.1-flash.tar",
+      "prompt_count": 3654,
+      "image_count": 3654,
+      "benchmark_prompt_count": 3698,
+      "bytes": 6790584320,
+      "sha256": "d365ebbc8455a3640ed4414d96129a5a5e7d88b7ce322cc87d811847bc3115a1"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "Seedream 5.0",
+      "path": "generations/knowgapbench/seedream-5.0.tar",
+      "prompt_count": 3675,
+      "image_count": 3675,
+      "benchmark_prompt_count": 3698,
+      "bytes": 13260625920,
+      "sha256": "93c38333a60c6057cc4ceb6efb26634dd2391a5e374ab5f8b564f46a132a1c11"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "FLUX.2 Pro",
+      "path": "generations/knowgapbench/flux.2-pro.tar",
+      "prompt_count": 3111,
+      "image_count": 3111,
+      "benchmark_prompt_count": 3698,
+      "bytes": 4232314880,
+      "sha256": "dd3009a0bc6abddbb8cbf676b1e08d53ddd090757a64d9676881b36556e4e82d"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "Qwen-Image-2.0-Pro",
+      "path": "generations/knowgapbench/qwen-image-2.0-pro.tar",
+      "prompt_count": 3654,
+      "image_count": 3654,
+      "benchmark_prompt_count": 3698,
+      "bytes": 5314099200,
+      "sha256": "5503f6cc975fe434a1e468e4c2281d60f0900c89ef188a7211adcecc7e2be2a4"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "HunyuanImage-3.0-Instruct",
+      "path": "generations/knowgapbench/hunyuanimage-3.0-instruct.tar",
+      "prompt_count": 3698,
+      "image_count": 3698,
+      "benchmark_prompt_count": 3698,
+      "bytes": 5051361280,
+      "sha256": "86b0cf7ce4afe47971c7eab6f699e0c995df11642fb942415d1d1c3f10e1cb99"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "Z-Image",
+      "path": "generations/knowgapbench/z-image.tar",
+      "prompt_count": 3698,
+      "image_count": 3698,
+      "benchmark_prompt_count": 3698,
+      "bytes": 5978234880,
+      "sha256": "667d512324ce73b25fe5b71b44e42ec0b790473d717bcc7fc8d8e4efc12b0ffe"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "Qwen-Image",
+      "path": "generations/knowgapbench/qwen-image.tar",
+      "prompt_count": 3698,
+      "image_count": 3698,
+      "benchmark_prompt_count": 3698,
+      "bytes": 4544020480,
+      "sha256": "a443504e8fe3d6047fce23a7d397129202f33302124452dafd7310b52b7f1c89"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "GLM-Image",
+      "path": "generations/knowgapbench/glm-image.tar",
+      "prompt_count": 3697,
+      "image_count": 3697,
+      "benchmark_prompt_count": 3698,
+      "bytes": 4911646720,
+      "sha256": "ca620ea4e34f19e430072e76c685ea879b93a0d12730e06b3a20e5ea8d4ed8e0"
+    },
+    {
+      "benchmark": "commonconceptbench",
+      "model": "GPT-Image-2",
+      "path": "generations/commonconceptbench/gpt-image-2.tar",
+      "prompt_count": 941,
+      "image_count": 941,
+      "benchmark_prompt_count": 1000,
+      "bytes": 1482987520,
+      "sha256": "e689e2a4c9fce79b2e45ed4cfd425495f6b33ce42f78543167b9783ce507b2b7"
+    },
+    {
+      "benchmark": "commonconceptbench",
+      "model": "Gemini 3.1 Flash",
+      "path": "generations/commonconceptbench/gemini-3.1-flash.tar",
+      "prompt_count": 974,
+      "image_count": 974,
+      "benchmark_prompt_count": 1000,
+      "bytes": 1736622080,
+      "sha256": "731cf9934170d394d6fb5ab489a7843eadac31e08d892d7691cd645330f181f6"
+    },
+    {
+      "benchmark": "commonconceptbench",
+      "model": "Seedream 5.0",
+      "path": "generations/commonconceptbench/seedream-5.0.tar",
+      "prompt_count": 989,
+      "image_count": 989,
+      "benchmark_prompt_count": 1000,
+      "bytes": 2848327680,
+      "sha256": "6102de0a3c59cf79952069590229d45220d1c6e48ea20921cb5b8d180cfa2160"
+    }
+  ]
+}

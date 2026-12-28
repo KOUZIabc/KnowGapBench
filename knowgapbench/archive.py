@@ -16,7 +16,11 @@ import requests
 from .data import file_hash, reference_path, verified
 
 VERSION = "v1.0.0"
-BASE_URL = f"https://github.com/KOUZIabc/KnowGapBench/releases/download/{VERSION}"
+HF_BASE = "https://huggingface.co/datasets/kouzi789/KnowGapBench/resolve/main"
+REFERENCE_SOURCES = {
+    "hf": f"{HF_BASE}/references",
+    "github": f"https://github.com/KOUZIabc/KnowGapBench/releases/download/{VERSION}",
+}
 MANIFEST = Path(__file__).with_name(f"knowgapbench-references-{VERSION}.manifest.json")
 BLOCK = 1024 * 1024
 
@@ -56,7 +60,7 @@ def _transfer(url, partial, size, timeout):
             raise requests.ConnectionError(f"Incomplete transfer of {name}")
 
 
-def fetch_part(part, directory, timeout):
+def fetch_part(part, directory, timeout, base_url):
     name, size, digest = part["name"], part["bytes"], part["sha256"]
     if not name or Path(name).name != name or name in {".", ".."}:
         raise ValueError("Invalid release filename")
@@ -70,7 +74,7 @@ def fetch_part(part, directory, timeout):
     for attempt in range(3):
         try:
             if not partial.exists() or partial.stat().st_size != size:
-                _transfer(f"{BASE_URL}/{name}", partial, size, timeout)
+                _transfer(f"{base_url}/{name}", partial, size, timeout)
             if file_hash(partial) != digest:
                 partial.unlink()
                 raise ValueError(f"SHA-256 mismatch for {name}. Rerun to download this part again.")
@@ -153,7 +157,7 @@ def unpack(parts, manifest, catalog, needed):
         raise ValueError(f"Archive is missing {len(remaining)} indexed images")
 
 
-def pull(benchmarks, targets, directory, timeout, keep_parts=False):
+def pull(benchmarks, targets, directory, timeout, keep_parts=False, source="hf"):
     """Verify existing files and fill only missing or damaged entries from the release."""
     catalog = {}
     for data in benchmarks:
@@ -169,7 +173,7 @@ def pull(benchmarks, targets, directory, timeout, keep_parts=False):
     if manifest["version"] != VERSION or sum(p["bytes"] for p in manifest["parts"]) != manifest["bytes"]:
         raise ValueError("Invalid release manifest")
     directory.mkdir(parents=True, exist_ok=True)
-    parts = [fetch_part(part, directory, timeout) for part in manifest["parts"]]
+    parts = [fetch_part(part, directory, timeout, REFERENCE_SOURCES[source]) for part in manifest["parts"]]
     unpack(parts, manifest, catalog, needed)
     if not keep_parts:
         for part in parts:

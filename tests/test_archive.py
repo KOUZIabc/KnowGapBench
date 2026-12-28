@@ -13,7 +13,7 @@ import pytest
 
 from knowgapbench import archive
 from knowgapbench.data import BENCHMARKS, Benchmark, reference_path
-from scripts.download_references import main
+from scripts.download_references import main, parse_args
 
 
 def bundle(entries):
@@ -105,7 +105,7 @@ def test_default_pull_resume_deduplication_and_offline_verification(libraries, m
     (cache / (second + ".partial")).write_bytes(assets[second][:56])
     monkeypatch.chdir(root.parent)
     with server(assets, ranges) as (url, calls):
-        monkeypatch.setattr(archive, "BASE_URL", url)
+        monkeypatch.setitem(archive.REFERENCE_SOURCES, "hf", url)
         assert main([]) == 0
         report = json.loads(capsys.readouterr().out)
         assert report == {"benchmark": "all", "references": 2, "entries": 3, "verified": 2, "installed": 2}
@@ -127,7 +127,7 @@ def test_invalid_part_rejected_before_extraction(libraries, monkeypatch):
     first = next(iter(assets))
     assets[first] = b"x" * len(assets[first])
     with server(assets) as (url, calls):
-        monkeypatch.setattr(archive, "BASE_URL", url)
+        monkeypatch.setitem(archive.REFERENCE_SOURCES, "hf", url)
         assert main(["--output-dir", str(root)]) == 1
         assert len(calls) == 1
         assert not list(root.rglob("*.png")) and not list(root.rglob("*.partial"))
@@ -163,3 +163,29 @@ def test_bad_archive_or_member_is_rejected(libraries, problem, capsys):
     assert not list(root.rglob("*.partial"))
     if problem == "image":
         assert not (root / key).exists()
+
+
+@pytest.mark.parametrize("source", ["hf", "github"])
+def test_reference_source(libraries, monkeypatch, source):
+    entries, root = libraries
+    assets, manifest = bundle(entries.items())
+    archive.MANIFEST.write_text(json.dumps(manifest))
+    urls = []
+
+    def transfer(url, partial, size, timeout):
+        urls.append(url)
+        partial.write_bytes(assets[url.split("/")[-1]])
+
+    monkeypatch.setattr(archive, "_transfer", transfer)
+    assert main(["--source", source, "--output-dir", str(root)]) == 0
+    base = {
+        "hf": "https://huggingface.co/datasets/kouzi789/KnowGapBench/resolve/main/references",
+        "github": "https://github.com/KOUZIabc/KnowGapBench/releases/download/v1.0.0",
+    }[source]
+    assert urls == [f"{base}/{name}" for name in assets]
+
+
+@pytest.mark.parametrize("mode", ["--verify-only", "--from-source-urls", "--mirror-base=https://example.org"])
+def test_reference_source_requires_archive_mode(mode):
+    with pytest.raises(SystemExit):
+        parse_args(["--source", "hf", mode])

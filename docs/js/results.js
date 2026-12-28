@@ -39,6 +39,8 @@
   const term = (name, score, key) => "<div><dt>" + name + "</dt><dd>" + format(score, key) + "</dd></div>";
   let type = "all";
 
+  const archiveBase = "https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/";
+
   function details(model) {
     const blocks = tasks.map(key => {
       const [parent, knowledge, atomic] = model.tasks[key];
@@ -51,7 +53,10 @@
     blocks.push('<div class="metric-block"><b>Overall</b><dl>' + term("Knowledge", model.overall) +
       term("Style", model.style) + term("HPSv3", model.hps, "hps") + "</dl></div>");
     return '<div class="metric-grid">' + blocks.join("") + '</div><div class="model-footer"><span>' +
-      model.images.toLocaleString("en-US") + ' scored images</span><a href="#breakdown">Explore identity and categories ' +
+      model.images.toLocaleString("en-US") + ' scored images</span>' +
+      '<a href="' + archiveBase + model.archive + '" aria-label="View ' + model.name + ' generations on Hugging Face">' +
+      'Generation archive (' + (model.bytes / 1e9).toFixed(2) + ' GB) ' + icon("corner") + '</a>' +
+      '<a href="#breakdown">Explore identity and categories ' +
       icon("arrow") + "</a></div>";
   }
 
@@ -78,7 +83,7 @@
         animate(more, [{opacity:0, transform:"translateY(-5px)"}, {opacity:1, transform:"none"}], 230);
       }
     });
-    $("a", more).addEventListener("click", () => showProfile(i));
+    $('a[href="#breakdown"]', more).addEventListener("click", () => showProfile(i));
     return {model, li, index:i};
   });
 

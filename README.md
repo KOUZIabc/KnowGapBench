@@ -7,10 +7,11 @@
 [![ICLR 2027 Accepted](https://img.shields.io/badge/ICLR%202027-Accepted-216e57)](#citation)
 ![Paper: Coming Soon](https://img.shields.io/badge/Paper-Coming%20Soon-5c6968)
 [![Project Page](https://img.shields.io/badge/Project-Page-335caa)](https://kouziabc.github.io/KnowGapBench/)
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e)](https://huggingface.co/datasets/kouzi789/KnowGapBench)
 [![Code License MIT](https://img.shields.io/badge/Code%20License-MIT-486581)](LICENSE)
 [![Benchmark License](https://img.shields.io/badge/Benchmark%20License-See%20notice-765622)](benchmarks/LICENSE.md)
 
-[Project Page](https://kouziabc.github.io/KnowGapBench/) · [GitHub Repository](https://github.com/KOUZIabc/KnowGapBench) · [Quickstart](#quickstart) · [Results](#selected-results) · [Citation](#citation)
+[Project Page](https://kouziabc.github.io/KnowGapBench/) · [Hugging Face Dataset](https://huggingface.co/datasets/kouzi789/KnowGapBench) · [GitHub Repository](https://github.com/KOUZIabc/KnowGapBench) · [Quickstart](#quickstart) · [Results](#selected-results) · [Citation](#citation)
 
 </div>
 
@@ -54,7 +55,9 @@ knowgapbench evaluate --benchmark commonconceptbench --dry-run
 
 The two plans contain 18,762 and 5,793 independent judge calls, respectively, including a visual quality diagnostic for each image. Dry runs render every question without reading image pixels, loading a model, or contacting a service. The examples below evaluate the first two prompts after installing the reference library.
 
-### 2. Generate one image per prompt
+### 2. Choose generated images
+
+#### Generate your own images
 
 Pass **only the `prompt` text** to the generator. Keep the concept cards, reference images, and evaluation questions private to the evaluator. The following example exports two generation inputs.
 
@@ -92,13 +95,45 @@ outputs/
 
 The default evaluation requires every selected image. Use `--allow-missing-images` to exclude failed generations and report the number skipped. Select a single task with `--task "Structured Composition"` during evaluation. The evaluator applies `--limit` after task selection.
 
+#### Evaluate published generations
+
+[Hugging Face](https://huggingface.co/datasets/kouzi789/KnowGapBench) hosts **32,481 evaluated images** from all nine featured KnowGapBench models and **2,904 evaluated images** from three CommonConceptBench models. Each model archive includes the PNG images and an English `manifest.jsonl` with prompt IDs, model, prompt text, task, relative paths, byte counts and SHA-256 hashes. We matched the records to English prompts by ID and exact text.
+
+| Model slug | KnowGapBench images | CommonConceptBench images |
+| --- | ---: | ---: |
+| `gpt-image-2` | [3,596](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/gpt-image-2.tar) | [941](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/commonconceptbench/gpt-image-2.tar) |
+| `gemini-3.1-flash` | [3,654](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/gemini-3.1-flash.tar) | [974](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/commonconceptbench/gemini-3.1-flash.tar) |
+| `seedream-5.0` | [3,675](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/seedream-5.0.tar) | [989](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/commonconceptbench/seedream-5.0.tar) |
+| `flux.2-pro` | [3,111](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/flux.2-pro.tar) | — |
+| `qwen-image-2.0-pro` | [3,654](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/qwen-image-2.0-pro.tar) | — |
+| `hunyuanimage-3.0-instruct` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/hunyuanimage-3.0-instruct.tar) | — |
+| `z-image` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/z-image.tar) | — |
+| `qwen-image` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/qwen-image.tar) | — |
+| `glm-image` | [3,697](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/glm-image.tar) | — |
+
+Each image count links to its archive on Hugging Face. A dash means that no evaluated archive is available here. [Check archive sizes and hashes](knowgapbench/generations.manifest.json) and allow twice the selected archive size during installation. Download one run with the following command.
+
+```bash
+python scripts/download_generations.py --model gpt-image-2
+```
+
+The installer checks the archive and each image before creating `images/knowgapbench/gpt-image-2/`. Use `--benchmark commonconceptbench` for the familiar concepts. Rerun interrupted transfers to resume, or pass `--archive-dir` to keep or reuse an archive for that benchmark.
+
+After installing the references in step 3 and starting the local judge in step 4, evaluate the published run. Some prompts have no evaluated output. Use `--allow-missing-images` to score the available subset and report coverage.
+
+```bash
+knowgapbench evaluate --backend local --local-url http://127.0.0.1:8000/v1 \
+  --benchmark knowgapbench --images images/knowgapbench/gpt-image-2 \
+  --allow-missing-images --output outputs/knowgapbench/gpt-image-2/judgments.jsonl
+```
+
 ### 3. Install the reference images
 
 ```bash
-python scripts/download_references.py
+python scripts/download_references.py --source hf
 ```
 
-This one command installs both libraries under `references/knowgapbench/` and `references/commonconceptbench/`. The [v1.0.0 release](https://github.com/KOUZIabc/KnowGapBench/releases/tag/v1.0.0) provides the original files in five parts. Allow 16 GB of free space during installation. The installer prints progress, resumes interrupted transfers on rerun and removes its temporary parts after success.
+This command installs both libraries under `references/knowgapbench/` and `references/commonconceptbench/`. The default source is [Hugging Face](https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/references). Use `--source github` to fetch the same five parts from the [v1.0.0 release](https://github.com/KOUZIabc/KnowGapBench/releases/tag/v1.0.0). Allow 16 GB of free space during installation. The installer prints progress, resumes interrupted transfers on rerun and removes its temporary parts after success.
 
 The two indexes cover 3,918 concepts. KnowGapBench uses 3,262 distinct images (6.05 GB) for 3,286 concepts. CommonConceptBench uses 632 images (1.41 GB). The repository includes the indexes and 25 small reference previews for the project page. Evaluation requires the full, byte-verified images.
 
@@ -221,7 +256,7 @@ Each claim has a unique `claim_id` within its prompt, a category, a question, a 
 
 ## Selected results
 
-The [visual score explorer](https://kouziabc.github.io/KnowGapBench/#leaderboard) and the tables below feature the same nine of the paper’s 13 models. The first five are hosted models and the last four are open-weight models. HunyuanImage-3.0 denotes the Instruct variant. Higher scores are better. Values are rounded for display.
+The [visual score explorer](https://kouziabc.github.io/KnowGapBench/#leaderboard) and the tables below feature the same nine models with published outputs. The first five are hosted models and the last four are open-weight models. HunyuanImage-3.0 denotes the Instruct variant. Higher scores are better. Values are rounded for display.
 
 ### Knowledge
 
@@ -267,7 +302,7 @@ The offline audit checks the release text, project page assets, dataset and temp
 
 ## Data usage and licensing
 
-The evaluation code is available under the [MIT License](LICENSE). Review the [benchmark data notice](benchmarks/LICENSE.md) before downloading, sharing, or redistributing material. Reference images and project page previews remain subject to their respective source terms. The fonts in the project page include their own licenses. For a correction or removal request, open a [repository issue](https://github.com/KOUZIabc/KnowGapBench/issues) with the relevant prompt or concept ID.
+The evaluation code is available under the [MIT License](LICENSE). Review the [benchmark data notice](benchmarks/LICENSE.md) before downloading, sharing, or redistributing material. Reference images and project page previews remain subject to their respective source terms. Check the applicable model and provider terms before reusing generated outputs. The fonts in the project page include their own licenses. For a correction or removal request, open a [repository issue](https://github.com/KOUZIabc/KnowGapBench/issues) with the relevant prompt or concept ID.
 
 ## Citation
 

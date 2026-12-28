@@ -13,6 +13,7 @@ dependencies = ["Pillow>=9", "PyYAML>=5.4", "requests>=2.31"]
 
 [project.urls]
 Homepage = "https://kouziabc.github.io/KnowGapBench/"
+Dataset = "https://huggingface.co/datasets/kouzi789/KnowGapBench"
 Repository = "https://github.com/KOUZIabc/KnowGapBench"
 Issues = "https://github.com/KOUZIabc/KnowGapBench/issues"
 

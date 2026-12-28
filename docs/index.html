@@ -62,7 +62,10 @@
         <a href="#leaderboard">Results</a>
         <a href="#quickstart">Quickstart</a>
       </nav>
-      <a class="github" aria-label="GitHub Repository" href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+      <div class="nav-links">
+        <a class="github hub-link" href="https://huggingface.co/datasets/kouzi789/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Hugging Face <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+        <a class="github" aria-label="GitHub Repository" href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+      </div>
       <button class="circle menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
     </div>
   </header>
@@ -84,7 +87,8 @@
           </div>
           <div class="resources">
             <button disabled aria-label="Paper: Coming Soon"><svg class="icon" aria-hidden="true"><use href="#i-paper"></use></svg> Paper <span>Coming Soon</span></button>
-            <a href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub Repository</a>
+            <a class="hub-link" href="https://huggingface.co/datasets/kouzi789/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Hugging Face</a>
+            <a href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub</a>
             <a href="#quickstart"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> Quickstart</a>
           </div>
         </div>
@@ -124,7 +128,7 @@
         <a href="#motivation"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><div><strong>3,286</strong> Underrepresented concepts</div></a>
         <a href="#evaluation"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><div><strong>3,698</strong> English prompts across four tasks</div></a>
         <a href="#control"><svg class="icon" aria-hidden="true"><use href="#i-controls"></use></svg><div><strong>1,000</strong> Prompts for familiar concepts</div></a>
-        <a href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg><div><strong>13</strong> Models evaluated in the paper</div></a>
+        <a href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg><div><strong>9</strong> Models with published outputs</div></a>
       </div>
     </section>
 
@@ -303,7 +307,7 @@
       <div class="wrap">
         <p class="eyebrow">04 &nbsp; / &nbsp; Benchmark results</p>
         <h2 id="ranking-title">Visual score <em>explorer.</em></h2>
-        <p class="deck">Compare nine of the 13 models evaluated in the paper. GPT-Image-2 leads all four tasks on Knowledge. Gemini 3.1 Flash leads on visual preference.</p>
+        <p class="deck">Compare the nine models with published outputs. GPT-Image-2 leads all four tasks on Knowledge. Gemini 3.1 Flash leads on visual preference.</p>
         <div class="tools">
           <div class="filters model-filters" role="group" aria-label="Filter models by access">
             <button data-type="all" aria-pressed="true">All 9 models</button>
@@ -326,7 +330,7 @@
         <div class="rank-note"><span id="metric-note"></span><span>Higher is better <svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></span></div>
         <p class="sr" role="status" id="rank-status"></p>
         <ol id="ranking" aria-label="Model ranking"></ol>
-        <p class="subtle">Open a model for task scores and composition details. The small bars show Knowledge for Concept Realization, Contextual Integration, Structured Composition and Joint Concept Composition, in that order. Equal displayed scores share a rank.</p>
+        <p class="subtle">Open a model for task scores, composition details and its image archive. The small bars show Knowledge for Concept Realization, Contextual Integration, Structured Composition and Joint Concept Composition, in that order. Equal displayed scores share a rank.</p>
         <div class="analysis-title" id="breakdown">
           <div><h3>Where does identity break down?</h3><p>Compare broad category recognition with exact identity on the same prompts, then explore all ten concept families.</p></div>
           <label class="select-wrap"><span class="sr">Inspect model</span><select id="profile"></select><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></label>
@@ -371,13 +375,25 @@
         <p class="eyebrow">05 &nbsp; / &nbsp; Resources</p>
         <h2 id="start-title">Quickstart</h2>
         <div id="code" class="code-intro">
-          <p>From the repository root, use Python 3.10+ and choose a backend. Generate images from the first two English prompts alone. Save each as <code>&lt;prompt_id&gt;.png</code> in <code>images/knowgapbench/</code>.</p>
-          <a class="button outline" href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub Repository <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+          <p>Run the examples from the repository root with Python 3.10+. Generate images for the first two English prompts and save each as <code>images/knowgapbench/&lt;prompt_id&gt;.png</code>.</p>
+          <div class="project-links">
+            <a class="button outline" href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+            <a class="button outline hub-link" href="https://huggingface.co/datasets/kouzi789/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Hugging Face <svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg></a>
+          </div>
         </div>
-        <div class="download-note">
-          <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
-          <div><b>Both reference libraries in one command</b>
-          <p><code>python scripts/download_references.py</code> downloads five resumable parts from <a href="https://github.com/KOUZIabc/KnowGapBench/releases/tag/v1.0.0">GitHub Releases</a> and checks all 3,894 images by SHA-256. Allow 16 GB of free space during installation.</p></div>
+        <div class="downloads">
+          <div class="download-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+            <div><b>3,894 audited reference images</b>
+              <p>Install both libraries from <a href="https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/references">Hugging Face</a> in five resumable parts. The installer checks every image by SHA-256. Allow 16 GB of free space. Use <code>--source github</code> for <a href="https://github.com/KOUZIabc/KnowGapBench/releases/tag/v1.0.0">GitHub Releases</a>.</p>
+            </div>
+          </div>
+          <div class="download-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-gallery"></use></svg>
+            <div><b>35,385 evaluated generations</b>
+              <p>Download outputs from <a href="https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/generations/knowgapbench">all nine KnowGapBench models</a> and <a href="https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/generations/commonconceptbench">three CommonConceptBench models</a> on Hugging Face. Each archive includes an English prompt manifest. <a href="https://github.com/KOUZIabc/KnowGapBench#evaluate-published-generations">Evaluate a published run</a>.</p>
+            </div>
+          </div>
         </div>
         <div class="terminal">
           <div class="code-tools">
@@ -389,7 +405,7 @@
           </div>
           <pre id="api" role="tabpanel" tabindex="0" aria-labelledby="api-tab"><code><span class="comment"># Install and fetch verified reference images</span>
 python -m pip install -e .
-python scripts/download_references.py
+python scripts/download_references.py --source hf
 
 <span class="comment"># Evaluate the two generated images</span>
 knowgapbench evaluate --backend api --benchmark knowgapbench \
@@ -410,7 +426,7 @@ knowgapbench score --benchmark knowgapbench \
             </div>
             <pre id="vllm" tabindex="0"><code><span class="comment"># Install and fetch verified reference images</span>
 python -m pip install -e '.[vllm]'
-python scripts/download_references.py
+python scripts/download_references.py --source hf
 
 <span class="comment"># Evaluate the two generated images</span>
 knowgapbench evaluate --backend local --local-engine vllm \
@@ -423,7 +439,7 @@ knowgapbench score --benchmark knowgapbench \
   --samples-output outputs/knowgapbench/samples.jsonl</code></pre>
             <pre id="transformers" tabindex="0" hidden><code><span class="comment"># Install and fetch verified reference images</span>
 python -m pip install -e '.[transformers]'
-python scripts/download_references.py
+python scripts/download_references.py --source hf
 
 <span class="comment"># Evaluate the two generated images</span>
 knowgapbench evaluate --backend local --local-engine transformers \

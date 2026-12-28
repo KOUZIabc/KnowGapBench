@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install both audited libraries from GitHub Releases, or check existing files offline."""
+"""Install both audited libraries from Hugging Face or GitHub Releases, or check existing files offline."""
 
 import argparse
 from collections import Counter
@@ -14,7 +14,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from knowgapbench.archive import pull
+from knowgapbench.archive import REFERENCE_SOURCES, pull
 from knowgapbench.cli import add_task_argument
 from knowgapbench.data import BENCHMARKS, DATA_ROOT, Benchmark, eligible, reference_path, verified
 from knowgapbench.references import download
@@ -30,6 +30,8 @@ def parse_args(argv):
     output.add_argument("--output", type=Path, help="Exact directory for a single benchmark")
     parser.add_argument("--parts-dir", type=Path, help="Reuse and retain archive parts in this directory")
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--source", choices=REFERENCE_SOURCES,
+                       help="Download from Hugging Face (hf, default) or GitHub Releases (github)")
     modes.add_argument("--from-source-urls", action="store_true", help="Use individual public source URLs")
     modes.add_argument("--mirror-base", help="Use an alternative base URL with files named by SHA-256")
     modes.add_argument("--verify-only", action="store_true", help="Check files without any network requests")
@@ -41,7 +43,7 @@ def parse_args(argv):
     if args.timeout <= 0 or args.concurrency < 1 or (args.limit is not None and args.limit <= 0):
         parser.error("Timeout, concurrency and limit must be positive")
     if args.parts_dir and (args.verify_only or args.from_source_urls or args.mirror_base):
-        parser.error("--parts-dir applies only to GitHub Releases")
+        parser.error("--parts-dir applies only to archive downloads")
     if not args.benchmark and (args.output or args.limit or args.task):
         args.benchmark = BENCHMARKS[0]
     return args
@@ -72,7 +74,8 @@ def run(args):
     counts = Counter()
     if use_archive:
         cache = args.parts_dir or args.output_dir / ".download"
-        counts["installed"] = pull(datasets, targets, cache, args.timeout, keep_parts=bool(args.parts_dir))
+        counts["installed"] = pull(datasets, targets, cache, args.timeout,
+                                   keep_parts=bool(args.parts_dir), source=args.source or "hf")
     elif not args.verify_only:
         with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
             jobs = {pool.submit(download, refs[key], path.parent, args.timeout,
