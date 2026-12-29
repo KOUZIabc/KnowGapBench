@@ -1,4 +1,5 @@
 <div align="center">
+  
 # From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data
 
 [![ICLR 2027 Accepted](https://img.shields.io/badge/ICLR%202027-Accepted-216e57)](#citation)
