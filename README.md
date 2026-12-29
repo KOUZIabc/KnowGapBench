@@ -1,8 +1,5 @@
 <div align="center">
-
-# KnowGapBench & CommonConceptBench
-
-**From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data**
+# From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data
 
 [![ICLR 2027 Accepted](https://img.shields.io/badge/ICLR%202027-Accepted-216e57)](#citation)
 ![Paper: Coming Soon](https://img.shields.io/badge/Paper-Coming%20Soon-5c6968)
