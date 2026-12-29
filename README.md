@@ -3,7 +3,7 @@
 # From Knowledge Gaps to Better Generation: Auditing and Completing World Knowledge in Text-to-Image Training Data
 
 [![ICLR 2027 Accepted](https://img.shields.io/badge/ICLR%202027-Accepted-216e57)](#citation)
-![Paper: Coming Soon](https://img.shields.io/badge/Paper-Coming%20Soon-5c6968)
+![Paper · Coming Soon](https://img.shields.io/badge/Paper-Coming%20Soon-5c6968)
 [![Project Page](https://img.shields.io/badge/Project-Page-335caa)](https://kouziabc.github.io/KnowGapBench/)
 [![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e)](https://huggingface.co/datasets/kouzi789/KnowGapBench)
 [![Code License MIT](https://img.shields.io/badge/Code%20License-MIT-486581)](LICENSE)
@@ -95,7 +95,7 @@ The default evaluation requires every selected image. Use `--allow-missing-image
 
 #### Evaluate published generations
 
-[Hugging Face](https://huggingface.co/datasets/kouzi789/KnowGapBench) hosts **32,481 evaluated images** from all nine featured KnowGapBench models and **2,904 evaluated images** from three CommonConceptBench models. Each model archive includes the PNG images and an English `manifest.jsonl` with prompt IDs, model, prompt text, task, relative paths, byte counts and SHA-256 hashes. We matched the records to English prompts by ID and exact text.
+[Hugging Face](https://huggingface.co/datasets/kouzi789/KnowGapBench) hosts **43,737 evaluated generations** across 15 archives. KnowGapBench includes **39,877 images from 11 models** (5 hosted and 6 open-weight). CommonConceptBench includes **3,860 images from 4 models**. Each model archive includes the PNG images and an English `manifest.jsonl` with prompt IDs, model, prompt text, task, relative paths, byte counts and SHA-256 hashes. We matched the records to English prompts by ID and exact text.
 
 | Model slug | KnowGapBench images | CommonConceptBench images |
 | --- | ---: | ---: |
@@ -105,17 +105,22 @@ The default evaluation requires every selected image. Use `--allow-missing-image
 | `flux.2-pro` | [3,111](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/flux.2-pro.tar) | — |
 | `qwen-image-2.0-pro` | [3,654](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/qwen-image-2.0-pro.tar) | — |
 | `hunyuanimage-3.0-instruct` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/hunyuanimage-3.0-instruct.tar) | — |
+| `boogu-image` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/boogu-image.tar) | — |
+| `sensenova-u1.5` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/sensenova-u1.5.tar) | [956](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/commonconceptbench/sensenova-u1.5.tar) |
 | `z-image` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/z-image.tar) | — |
 | `qwen-image` | [3,698](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/qwen-image.tar) | — |
 | `glm-image` | [3,697](https://huggingface.co/datasets/kouzi789/KnowGapBench/blob/main/generations/knowgapbench/glm-image.tar) | — |
 
-Each image count links to its archive on Hugging Face. A dash means that no evaluated archive is available here. [Check archive sizes and hashes](knowgapbench/generations.manifest.json) and allow twice the selected archive size during installation. Download one run with the following command.
+Each image count links to its archive on Hugging Face. A dash means that no evaluated archive is available here. [Check archive sizes and hashes](knowgapbench/generations.manifest.json) and allow twice the selected archive size during installation. Choose a model slug from the table. Each command below installs one run.
 
 ```bash
 python scripts/download_generations.py --model gpt-image-2
+python scripts/download_generations.py --model boogu-image
+python scripts/download_generations.py --model sensenova-u1.5
+python scripts/download_generations.py --benchmark commonconceptbench --model sensenova-u1.5
 ```
 
-The installer checks the archive and each image before creating `images/knowgapbench/gpt-image-2/`. Use `--benchmark commonconceptbench` for the familiar concepts. Rerun interrupted transfers to resume, or pass `--archive-dir` to keep or reuse an archive for that benchmark.
+The installer verifies the archive and each image before creating `images/<benchmark>/<model>/`. The last command installs the 956 available SenseNova-U1.5 outputs for the 1,000 English CommonConceptBench prompts. Rerun interrupted transfers to resume, or pass `--archive-dir` to keep or reuse an archive for that benchmark.
 
 After installing the references in step 3 and starting the local judge in step 4, evaluate the published run. Some prompts have no evaluated output. Use `--allow-missing-images` to score the available subset and report coverage.
 
@@ -254,7 +259,7 @@ Each claim has a unique `claim_id` within its prompt, a category, a question, a 
 
 ## Selected results
 
-The [visual score explorer](https://kouziabc.github.io/KnowGapBench/#leaderboard) and the tables below feature the same nine models with published outputs. The first five are hosted models and the last four are open-weight models. HunyuanImage-3.0 denotes the Instruct variant. Higher scores are better. Values are rounded for display.
+The [visual score explorer](https://kouziabc.github.io/KnowGapBench/#leaderboard) and the tables below cover **11 of the 13 models evaluated in the paper**. Both tables follow the Overall Knowledge ranking, with 5 hosted models followed by 6 open-weight models. HunyuanImage-3.0 denotes the Instruct variant. Higher scores are better. Values are rounded for display.
 
 ### Knowledge
 
@@ -266,6 +271,8 @@ The [visual score explorer](https://kouziabc.github.io/KnowGapBench/#leaderboard
 | FLUX.2 Pro | 42.7 | 35.7 | 27.8 | 29.6 | 35.1 |
 | Qwen-Image-2.0-Pro | 40.6 | 35.2 | 26.5 | 28.0 | 33.9 |
 | HunyuanImage-3.0 | 34.9 | 29.7 | 24.0 | 22.4 | 28.1 |
+| Boogu-Image | 29.8 | 24.8 | 19.0 | 19.0 | 24.3 |
+| SenseNova-U1.5 | 27.8 | 23.6 | 17.9 | 17.3 | 22.8 |
 | Z-Image | 26.8 | 24.6 | 19.0 | 14.0 | 21.6 |
 | Qwen-Image | 27.5 | 24.0 | 17.7 | 16.1 | 21.5 |
 | GLM-Image | 20.9 | 15.5 | 12.8 | 11.2 | 15.3 |
@@ -284,6 +291,8 @@ The two Atomic columns measure compliance with compositional requirements. HPSv3
 | FLUX.2 Pro | 46.2 | 58.0 | 69.6 | 10.8213 |
 | Qwen-Image-2.0-Pro | 47.1 | 55.4 | 68.2 | 11.1057 |
 | HunyuanImage-3.0 | 41.1 | 48.1 | 65.3 | 10.6191 |
+| Boogu-Image | 39.2 | 43.4 | 74.3 | 11.1790 |
+| SenseNova-U1.5 | 37.6 | 45.6 | 68.3 | 10.8016 |
 | Z-Image | 35.0 | 38.1 | 69.5 | 10.2169 |
 | Qwen-Image | 38.9 | 41.8 | 63.7 | 10.4342 |
 | GLM-Image | 26.4 | 27.2 | 50.9 | 12.3503 |

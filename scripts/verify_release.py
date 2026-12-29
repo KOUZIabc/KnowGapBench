@@ -19,6 +19,7 @@ from PIL import Image
 from knowgapbench.archive import MANIFEST, VERSION
 from knowgapbench.data import BENCHMARKS, Benchmark, eligible, file_hash, reference_path
 from knowgapbench.judge import GUIDANCE, build_questions
+from scripts.download_generations import MANIFEST as GENERATIONS
 
 CJK = re.compile(
     r"[\u2e80-\u303f\u3040-\u31ff\u3400-\u4dbf\u4e00-\u9fff"
@@ -125,6 +126,34 @@ def check_files(root):
     return sizes
 
 
+def check_published_models():
+    """Keep the score explorer, gallery credits and installer in sync."""
+    def site_data(name):
+        script = (ROOT / "docs/data" / f"{name}.js").read_text(encoding="utf-8")
+        return json.loads(script.split(f"const {name} = ", 1)[1].strip().removesuffix(";"))
+
+    runs = json.loads(GENERATIONS.read_text(encoding="utf-8"))["archives"]
+    models = site_data("models")
+    require(Counter(m["type"] for m in models) == {"hosted": 5, "open": 6},
+            "Unexpected model coverage")
+    published = {a["path"]: a for a in runs if a["benchmark"] == "knowgapbench"}
+    require({f"generations/knowgapbench/{m['archive']}" for m in models} == published.keys(),
+            "Explorer and installer list different model archives")
+    for model in models:
+        run = published[f"generations/knowgapbench/{model['archive']}"]
+        require((model["images"], model["bytes"]) == (run["image_count"], run["bytes"]),
+                f"Archive details disagree for {model['name']}")
+    ids = {model["galleryId"] for model in models}
+    require(len(ids) == len(models), "Duplicate gallery identifier")
+    credits = set()
+    for example in site_data("examples"):
+        for output in example["outputs"]:
+            credits.add(output["model"])
+            asset = f"{example['slug']}-{output['model']}.webp"
+            require((ROOT / "docs/assets/examples" / asset).is_file(), f"Missing preview {asset}")
+    require(credits == ids, "Gallery credits and explorer models disagree")
+
+
 def check_claims(row, data):
     pid = row["prompt_id"]
     targets = row["target_concept_ids"]
@@ -220,6 +249,7 @@ def check_dataset(data):
 
 def main():
     sizes = check_files(ROOT)
+    check_published_models()
     for name in BENCHMARKS:
         check_dataset(Benchmark.load(name))
     print("Text, asset metadata and credential checks passed.")

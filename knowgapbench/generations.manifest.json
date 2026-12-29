@@ -62,6 +62,26 @@
     },
     {
       "benchmark": "knowgapbench",
+      "model": "Boogu-Image",
+      "path": "generations/knowgapbench/boogu-image.tar",
+      "prompt_count": 3698,
+      "image_count": 3698,
+      "benchmark_prompt_count": 3698,
+      "bytes": 5592053760,
+      "sha256": "209e95c61bdb1452b4688be8f3b4cec62fa632ee278355ebf0afe5c865f61c64"
+    },
+    {
+      "benchmark": "knowgapbench",
+      "model": "SenseNova-U1.5",
+      "path": "generations/knowgapbench/sensenova-u1.5.tar",
+      "prompt_count": 3698,
+      "image_count": 3698,
+      "benchmark_prompt_count": 3698,
+      "bytes": 5405777920,
+      "sha256": "45f10085c966bdc1d9b5d7cc37cc4c6e5dea926f15f00794c56e04fcef1bdcf4"
+    },
+    {
+      "benchmark": "knowgapbench",
       "model": "Z-Image",
       "path": "generations/knowgapbench/z-image.tar",
       "prompt_count": 3698,
@@ -119,6 +139,16 @@
       "benchmark_prompt_count": 1000,
       "bytes": 2848327680,
       "sha256": "6102de0a3c59cf79952069590229d45220d1c6e48ea20921cb5b8d180cfa2160"
+    },
+    {
+      "benchmark": "commonconceptbench",
+      "model": "SenseNova-U1.5",
+      "path": "generations/commonconceptbench/sensenova-u1.5.tar",
+      "prompt_count": 956,
+      "image_count": 956,
+      "benchmark_prompt_count": 1000,
+      "bytes": 1325547520,
+      "sha256": "f4f557a3e5f89cacb64e09f29ca40b9df58c8699c91f9afe2028648fba352b1c"
     }
   ]
 }

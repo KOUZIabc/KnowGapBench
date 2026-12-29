@@ -48,7 +48,7 @@
         term("Parent", parent) + term("Knowledge", knowledge) +
         (atomic === undefined ? "" : term("Atomic", atomic)) + "</dl></div>";
     });
-    blocks.push('<div class="metric-block"><b>Composition</b><dl>' +
+    blocks.push('<div class="metric-block"><b>Composition</b><dl>' + term("Atomic", model.atomic) +
       ["Objects", "Attributes", "Relations"].map((label,i) => term(label, model.composition[i])).join("") + "</dl></div>");
     blocks.push('<div class="metric-block"><b>Overall</b><dl>' + term("Knowledge", model.overall) +
       term("Style", model.style) + term("HPSv3", model.hps, "hps") + "</dl></div>");
@@ -61,7 +61,6 @@
   }
 
   const rows = models.map((model, i) => {
-    profiles.add(new Option(model.name, i));
     const li = document.createElement("li");
     li.className = "rank " + model.type;
     const bars = tasks.map(key => '<i style="--level:' + value(model, key) + '%"></i>').join("");
@@ -122,10 +121,10 @@
     $("#metric-note").textContent = metrics[key];
     $("#rank-status").textContent = chosen.length + " models ranked by " + selector.selectedOptions[0].text +
       ". " + chosen[0].model.name + " leads with " + format(value(chosen[0].model,key),key) + ".";
-    Array.from(profiles.options).forEach(option => {
-      option.hidden = type !== "all" && type !== models[option.value].type;
-    });
-    if (type !== "all" && type !== models[profiles.value].type) showProfile(chosen[0].index);
+    const current = profiles.value;
+    profiles.replaceChildren(...chosen.map(({model, index}) => new Option(model.name, index)));
+    if (chosen.some(row => String(row.index) === current)) profiles.value = current;
+    else showProfile(chosen[0].index);
   }
   filters.forEach(button => button.addEventListener("click", () => {
     type = button.dataset.type;
@@ -166,9 +165,10 @@
   function familyChart(model) {
     const high = Math.max(...model.families);
     const low = Math.min(...model.families);
+    const categories = score => families.filter((_, i) => model.families[i] === score)
+      .map(name => name[0].toLowerCase() + name.slice(1)).join(" and ");
     $("#family-caption").textContent = model.name + " scores highest on " +
-      families[model.families.indexOf(high)].toLowerCase() + " (" + format(high) +
-      ") and lowest on " + families[model.families.indexOf(low)].toLowerCase() +
+      categories(high) + " (" + format(high) + ") and lowest on " + categories(low) +
       " (" + format(low) + "). The breakdown covers 2,086 individual targets across the first three tasks.";
     $("#family-chart").innerHTML = families.map((family, i) => {
       const score = model.families[i];
@@ -189,7 +189,6 @@
   }
   profiles.addEventListener("change", () => showProfile(profiles.value));
   sortRows();
-  showProfile(0);
 
   // Prompt and concept counts for the shared tasks.
   const inventory = {

@@ -86,7 +86,7 @@
             <a class="button outline" href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Visual Score Explorer</a>
           </div>
           <div class="resources">
-            <button disabled aria-label="Paper: Coming Soon"><svg class="icon" aria-hidden="true"><use href="#i-paper"></use></svg> Paper <span>Coming Soon</span></button>
+            <button disabled aria-label="Paper · Coming Soon"><svg class="icon" aria-hidden="true"><use href="#i-paper"></use></svg> Paper · <span>Coming Soon</span></button>
             <a class="hub-link" href="https://huggingface.co/datasets/kouzi789/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Hugging Face</a>
             <a href="https://github.com/KOUZIabc/KnowGapBench"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub</a>
             <a href="#quickstart"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> Quickstart</a>
@@ -128,7 +128,7 @@
         <a href="#motivation"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><div><strong>3,286</strong> Underrepresented concepts</div></a>
         <a href="#evaluation"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><div><strong>3,698</strong> English prompts across four tasks</div></a>
         <a href="#control"><svg class="icon" aria-hidden="true"><use href="#i-controls"></use></svg><div><strong>1,000</strong> Prompts for familiar concepts</div></a>
-        <a href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg><div><strong>9</strong> Models with published outputs</div></a>
+        <a href="#leaderboard"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg><div><strong>11</strong> Models with published outputs</div></a>
       </div>
     </section>
 
@@ -138,7 +138,7 @@
         <div class="section-heading">
           <div>
             <h2 id="show-title">One prompt, <em>different answers.</em></h2>
-            <p class="deck">Explore 20 prompts. Open a pair to compare the original prompt, audited references and scores for each model.</p>
+            <p class="deck">Explore 20 prompts across 11 models. Open a pair to compare four generations, their scores and the audited references.</p>
           </div>
           <div class="paging">
             <button class="circle" id="previous-card" aria-label="Previous comparison"><svg class="icon flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
@@ -157,7 +157,7 @@
       <div class="viewport" role="region" aria-label="Generations by prompt" aria-roledescription="carousel">
         <div id="stream"></div>
       </div>
-      <div class="wrap legend"><span>Numbers show <b>Knowledge</b> out of 100. A check requires at least 75 and full credit on applicable Atomic checks.</span><span id="case-count" aria-live="polite">20 prompts · 76 generations</span></div>
+      <div class="wrap legend"><span>Numbers show <b>Knowledge</b> out of 100. A check requires at least 75 and full credit on applicable Atomic checks.</span><span id="case-count" aria-live="polite">20 prompts · 80 generations</span></div>
       <noscript>Enable JavaScript for the comparison gallery and interactive scores.</noscript>
     </section>
 
@@ -307,12 +307,12 @@
       <div class="wrap">
         <p class="eyebrow">04 &nbsp; / &nbsp; Benchmark results</p>
         <h2 id="ranking-title">Visual score <em>explorer.</em></h2>
-        <p class="deck">Compare the nine models with published outputs. GPT-Image-2 leads all four tasks on Knowledge. Gemini 3.1 Flash leads on visual preference.</p>
+        <p class="deck">Compare 11 of the 13 models evaluated in the paper. GPT-Image-2 leads all four tasks on Knowledge. Among open-weight models, HunyuanImage-3.0 ranks first overall, followed by Boogu-Image and SenseNova-U1.5.</p>
         <div class="tools">
           <div class="filters model-filters" role="group" aria-label="Filter models by access">
-            <button data-type="all" aria-pressed="true">All 9 models</button>
+            <button data-type="all" aria-pressed="true">All 11 models</button>
             <button data-type="hosted" aria-pressed="false"><i></i>Hosted (5)</button>
-            <button data-type="open" aria-pressed="false"><i></i>Open-weight (4)</button>
+            <button data-type="open" aria-pressed="false"><i></i>Open-weight (6)</button>
           </div>
           <label class="select-wrap"><span class="sr">Rank by</span>
             <select id="metric">
@@ -338,13 +338,13 @@
         <div class="charts" aria-live="polite">
           <article class="chart-box">
             <p class="eyebrow">Concept Realization · Entities</p>
-            <h3>Category vs. identity</h3>
+            <h3>Parent vs. Knowledge</h3>
             <div id="gap-chart"></div>
             <p id="gap-caption"></p>
           </article>
           <article class="chart-box">
             <p class="eyebrow">Individual concepts</p>
-            <h3>Knowledge by semantic family</h3>
+            <h3>Knowledge by category</h3>
             <div id="family-chart"></div>
             <p id="family-caption"></p>
           </article>
@@ -390,8 +390,8 @@
           </div>
           <div class="download-note">
             <svg class="icon" aria-hidden="true"><use href="#i-gallery"></use></svg>
-            <div><b>35,385 evaluated generations</b>
-              <p>Download outputs from <a href="https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/generations/knowgapbench">all nine KnowGapBench models</a> and <a href="https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/generations/commonconceptbench">three CommonConceptBench models</a> on Hugging Face. Each archive includes an English prompt manifest. <a href="https://github.com/KOUZIabc/KnowGapBench#evaluate-published-generations">Evaluate a published run</a>.</p>
+            <div><b>43,737 evaluated generations</b>
+              <p>Download <a href="https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/generations/knowgapbench">39,877 KnowGapBench images from 11 models</a> and <a href="https://huggingface.co/datasets/kouzi789/KnowGapBench/tree/main/generations/commonconceptbench">3,860 CommonConceptBench images from 4 models</a> on Hugging Face. Each archive includes an English prompt manifest. <a href="https://github.com/KOUZIabc/KnowGapBench#evaluate-published-generations">Evaluate a published run</a>.</p>
             </div>
           </div>
         </div>

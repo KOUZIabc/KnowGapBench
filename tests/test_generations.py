@@ -15,15 +15,26 @@ from scripts import download_generations as installer
 
 def test_release_inventory(knowledge, common):
     release = json.loads(installer.MANIFEST.read_text())["archives"]
-    assert len(release) == len({a["path"] for a in release}) == 12
-    for data, models, total in [(knowledge, 9, 32481), (common, 3, 2904)]:
+    assert len(release) == len({a["path"] for a in release}) == 15
+    for data, models, total in [(knowledge, 11, 39877), (common, 4, 3860)]:
         runs = [a for a in release if a["benchmark"] == data.name]
-        assert len(runs) == models
+        assert len(runs) == len({a["model"] for a in runs}) == models
         assert sum(a["image_count"] for a in runs) == total
         for a in runs:
             assert a["path"] == f"generations/{data.name}/{Path(a['path']).stem}.tar"
             assert a["image_count"] == a["prompt_count"] <= len(data.prompts) == a["benchmark_prompt_count"]
             assert a["bytes"] > 0 and len(bytes.fromhex(a["sha256"])) == 32
+
+
+@pytest.mark.parametrize("benchmark,slug,name,count", [
+    ("knowgapbench", "boogu-image", "Boogu-Image", 3698),
+    ("knowgapbench", "sensenova-u1.5", "SenseNova-U1.5", 3698),
+    ("commonconceptbench", "sensenova-u1.5", "SenseNova-U1.5", 956),
+])
+def test_published_run(benchmark, slug, name, count):
+    archives = json.loads(installer.MANIFEST.read_text())["archives"]
+    run = next(a for a in archives if a["path"] == f"generations/{benchmark}/{slug}.tar")
+    assert (run["model"], run["image_count"]) == (name, count)
 
 
 def test_model_must_have_evaluated_run(capsys):
